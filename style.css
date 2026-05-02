@@ -1,0 +1,133 @@
+*{margin: 0; padding: 0; box-sizing: border-box;}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #f0f0f0;
+}
+
+.game-container{
+    width: 600px;
+    height: 400px;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    background-color: #87CEEB;
+}
+
+.mario{
+    width: 100px;
+    height: auto;
+    position: absolute;
+    left: 0;
+    bottom: 116px;/*no chão é 116px, 190 ultimo pixel do cano*/
+}
+
+.jump{
+    animation: animacao-mario 1s ease-out;
+}
+
+
+.cano{
+    width: 80px;
+    height: auto;
+    position: absolute;
+    left: 80px; /* encosta no mario em 80px*/
+    bottom: 111px;
+    animation: animcao-cano 2s infinite linear;
+}
+
+.nuvem{
+    width: 400px;
+    height: auto;
+    position: absolute;
+    left: 0px;
+    bottom: 200px;
+    animation: animacao-nuvem 8s infinite linear;
+}
+
+.chao{
+    width: 599px;
+    height: auto;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+}
+
+.score{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 24px;
+    font-family: Arial, sans-serif;
+    color: #000000;
+}
+
+.game-over{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 36px;
+    font-family: Arial, sans-serif;
+    color: #ff0000;
+    border-color: transparent;
+    background-color: transparent;
+    display: none;
+}
+
+.registros{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80px;
+    width: 600px;
+    margin: 20px;
+    background-color: #87CEEB;
+    padding: 20px;
+    font-size: 24px;
+    font-family: Arial, sans-serif;
+    color: #000000;
+}
+
+@keyframes animacao-nuvem{
+    from{
+        left: 600px;
+    }
+    to{
+        left: -350px;
+    }
+}
+
+@keyframes animcao-cano{
+    from{
+        left: 600px;
+    }
+    to{
+        left: -100px;
+    }
+}
+
+@keyframes animacao-mario{
+    0%{
+        bottom: 116px;
+    }
+
+    40%{
+        bottom: 220px;
+    }
+
+    50%{
+        bottom: 220px;
+    }
+
+    60%{
+        bottom: 220px;
+    }
+    100%{
+        bottom: 116px;
+    }
+}
